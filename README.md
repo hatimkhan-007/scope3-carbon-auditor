@@ -1,41 +1,50 @@
-# 🌐 OmniScope AI
+# OmniScope AI
 
-OmniScope AI is an enterprise-grade corporate sustainability engine built to track, calculate, and audit Scope 3 (Value Chain) greenhouse gas emissions. It automates supply chain data collection and maps compliance metrics to meet global disclosure laws like Europe's CSRD and California's SB 253.
+OmniScope AI is an enterprise platform for measuring, managing and auditing Scope 3 (value chain) greenhouse gas emissions. It is being built to follow the GHG Protocol Corporate Value Chain (Scope 3) Standard and to support CSRD and California SB 253 reporting workflows.
 
-## ✨ Key Features
-- **🧮 Math Engine:** Mapped directly to GHG Protocol Value Chain standards.
-- **📂 Data Ingestion:** Automated pipelines for logistics and ERP data.
-- **🛡️ Audit Trails:** Relational tracking history for third-party verifications.
+> **Project status:** Foundation stage. Only the backend skeleton exists today (FastAPI application, PostgreSQL connection, tenant model and schema). The calculation engine, ingestion, workflows, reporting and the React frontend are planned and are not yet implemented. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the accurate, current state.
 
-## 🏗️ Architecture Overview
+## Target Architecture
+
 ```text
 omniscope-ai/
-├── backend/       # FastAPI Core Computational Service
-├── frontend/      # Next.js Compliance Dashboard
-└── data/          # Regulatory Factor Mirrors (JSON/Parquet)
+├── backend/       # FastAPI REST API, calculation engine, PostgreSQL access
+├── frontend/      # React + TypeScript + Vite single-page application (planned)
+├── docs/          # Project documentation
+└── data/          # Reference data (planned)
 ```
 
-## ⚡ Quick Start
+## Technology Stack
 
-### Prerequisites
-- Python 3.11+ | Node.js 18+ | PostgreSQL 15+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query |
+| Backend | Python 3.11+, FastAPI, SQLAlchemy 2.x, Pydantic v2, Alembic, Pandas |
+| Database | PostgreSQL 15+ |
+| Infrastructure | Docker, Docker Compose |
 
-### 1. Spin Up the Backend Engine
+## Current Quick Start (Backend Only)
+
+Prerequisites: Python 3.11+ and PostgreSQL 15+.
+
 ```bash
 cd backend
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate        # Windows PowerShell: venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn main:app --reload
-```
-API docs will run at `http://127.0.0`.
-
-### 2. Run Local Validation Test
-```bash
-python app/engines/GHG_protocol_core.py
+cp ../.env.example .env         # Windows PowerShell: Copy-Item ..\.env.example .env
+uvicorn app.main:app --reload
 ```
 
-## 🔒 Security & Licensing
-OmniScope AI utilizes transport-layer encryption (TLS 1.3) and Role-Based Access Control (RBAC) to isolate sensitive supplier business metrics. 
+Open the interactive API documentation at `http://127.0.0.1:8000/docs`.
 
-This repository operates under a multi-tiered commercial licensing structure. Core data orchestration modules are open-core, while multi-tenant components require corporate enterprise agreements. Contact `licensing@omniscope.ai` for details.
+Health endpoints:
+
+- `GET /health` confirms the API process is running.
+- `GET /db-health` confirms the PostgreSQL connection and returns HTTP 503 if the database is unreachable.
+
+## Security and Licensing
+
+Role-based access control and tenant isolation are part of the planned design and are not yet implemented. Do not commit real credentials. Use `.env.example` as a template only.
+
+This repository operates under a multi-tiered commercial licensing structure. Contact `licensing@omniscope.ai` for details. See the `LICENSE` file for the full terms.
