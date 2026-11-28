@@ -1,39 +1,45 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy import text
+
+from app.config import settings
 from app.database import engine
 
 app = FastAPI(
     title="OmniScope AI",
     description="Scope 3 Carbon Emissions Management Platform",
-    version="1.0.0"
+    version="0.1.0",
+    docs_url="/docs",
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @app.get("/")
-def home():
-    return {
-        "message": "Welcome to OmniScope AI",
-        "Status": "Running",
-        "Version": "1.0.0"
-    }
+def home() -> dict[str, str]:
+    return {"message": "Welcome to OmniScope AI", "status": "running", "version": app.version}
+
 
 @app.get("/health")
-def health_check():
-    return {
-        "Status": "healthy"
-    }
+def health_check() -> dict[str, str]:
+    return {"status": "healthy"}
+
 
 @app.get("/db-health")
-def database_health():
+def database_health() -> JSONResponse:
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
-
-        return {
-            "status": "connected",
-            "database": "PostgreSQL"
-        }
     except Exception as error:
-        return {
-            "status": "error",
-            "message": str(error)
-        }
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={"status": "error", "message": str(error)},
+        )
+    return JSONResponse(content={"status": "connected", "database": "PostgreSQL"})
