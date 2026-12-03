@@ -226,3 +226,14 @@ __marimo__/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+# OmniScope AI additions
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/coverage/
+backend/storage/
+backend/.pytest_cache/
+.env.local
+
+# The Python template above ignores any "lib/" folder; the frontend needs its own.
+!frontend/src/lib/
