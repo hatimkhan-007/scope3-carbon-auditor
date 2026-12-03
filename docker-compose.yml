@@ -1,0 +1,60 @@
+# OmniScope AI local development stack: PostgreSQL, FastAPI backend, React (Vite) frontend.
+# Defaults are for local development only. Override them in a root .env file.
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-omniscope}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-omniscope}
+      POSTGRES_DB: ${POSTGRES_DB:-omniscope}
+    ports:
+      - "5432:5432"
+    volumes:
+      - omniscope-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-omniscope}:${POSTGRES_PASSWORD:-omniscope}@db:5432/${POSTGRES_DB:-omniscope}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      STORAGE_LOCAL_PATH: /app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - omniscope-storage:/app/storage
+    # Apply migrations, then start the API with auto-reload for development.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+
+volumes:
+  omniscope-db:
+  omniscope-storage:
