@@ -2,16 +2,16 @@
 
 OmniScope AI is an enterprise platform for measuring, managing and auditing Scope 3 (value chain) greenhouse gas emissions. It is being built to follow the GHG Protocol Corporate Value Chain (Scope 3) Standard and to support CSRD and California SB 253 reporting workflows.
 
-> **Project status:** Foundation stage. Only the backend skeleton exists today (FastAPI application, PostgreSQL connection, tenant model and schema). The calculation engine, ingestion, workflows, reporting and the React frontend are planned and are not yet implemented. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the accurate, current state.
+> **Project status:** Foundation complete (Phase 2 of 9). The database schema, migrations, FastAPI skeleton and React application shell exist. Authentication, the calculation engine, ingestion, workflows and reporting are not implemented yet, and 12 of the 13 frontend pages are placeholders. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the accurate, current state.
 
 ## Target Architecture
 
 ```text
 omniscope-ai/
 ├── backend/       # FastAPI REST API, calculation engine, PostgreSQL access
-├── frontend/      # React + TypeScript + Vite single-page application (planned)
+├── frontend/      # React + TypeScript + Vite single-page application
 ├── docs/          # Project documentation
-└── data/          # Reference data (planned)
+└── docker-compose.yml
 ```
 
 ## Technology Stack
@@ -23,25 +23,28 @@ omniscope-ai/
 | Database | PostgreSQL 15+ |
 | Infrastructure | Docker, Docker Compose |
 
-## Current Quick Start (Backend Only)
+## Quick Start
 
-Prerequisites: Python 3.11+ and PostgreSQL 15+.
+Prerequisites: Python 3.11+, Node.js 20+, PostgreSQL 15+ (or Docker).
+
+With Docker Compose:
 
 ```bash
-cd backend
-python -m venv venv
-source venv/bin/activate        # Windows PowerShell: venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-cp ../.env.example .env         # Windows PowerShell: Copy-Item ..\.env.example .env
-uvicorn app.main:app --reload
+cp .env.example .env
+docker compose up --build
 ```
 
-Open the interactive API documentation at `http://127.0.0.1:8000/docs`.
+Frontend at `http://localhost:5173`, API documentation at `http://localhost:8000/docs`.
 
-Health endpoints:
+Without Docker, see [docs/DEVELOPMENT_SETUP.md](docs/DEVELOPMENT_SETUP.md) for exact Linux, macOS and Windows PowerShell commands, database setup, migrations and tests.
 
-- `GET /health` confirms the API process is running.
-- `GET /db-health` confirms the PostgreSQL connection and returns HTTP 503 if the database is unreachable.
+## Documentation
+
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md)
+- [Development setup](docs/DEVELOPMENT_SETUP.md)
+- [Database schema](docs/DATABASE_SCHEMA.md)
+
+The remaining documentation set is written in Phase 9.
 
 ## Security and Licensing
 
