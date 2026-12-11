@@ -10,14 +10,24 @@ export function SystemStatus() {
   if (isLoading) {
     body = <LoadingState label="Checking system status" rows={3} />;
   } else if (error) {
-    body = <ErrorState title="Backend unreachable" message={error.message} onRetry={() => void refetch()} />;
+    body = (
+      <ErrorState
+        title="Backend unreachable"
+        message={error.message}
+        onRetry={() => void refetch()}
+      />
+    );
   } else if (data) {
     body = (
       <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
         <dt className="text-muted-foreground">API</dt>
-        <dd><StatusBadge status={data.status} /></dd>
+        <dd>
+          <StatusBadge status={data.status} />
+        </dd>
         <dt className="text-muted-foreground">Database ({data.database.engine})</dt>
-        <dd><StatusBadge status={data.database.connected ? "connected" : "error"} /></dd>
+        <dd>
+          <StatusBadge status={data.database.connected ? "connected" : "error"} />
+        </dd>
         <dt className="text-muted-foreground">Version</dt>
         <dd>{data.version}</dd>
         <dt className="text-muted-foreground">Environment</dt>
