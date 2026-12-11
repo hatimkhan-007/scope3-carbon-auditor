@@ -143,7 +143,6 @@ Frontend:
 ```bash
 cd frontend
 npm test            # unit and component tests
-npm run typecheck   # TypeScript
 npm run build       # type check and production build
 ```
 
