@@ -23,14 +23,24 @@ function InfoMenu({ trigger, title, message }) {
 export function Topbar({ onMenuClick }) {
   return (
     <header className="flex h-16 items-center gap-3 border-b border-border bg-card px-4 lg:px-6">
-      <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" onClick={onMenuClick}>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="lg:hidden"
+        aria-label="Open navigation"
+        onClick={onMenuClick}
+      >
         <Menu />
       </Button>
       <InfoMenu
         title="Organization"
         message="Organization switching becomes available once authentication and tenants are implemented (Phase 3)."
         trigger={
-          <Button variant="outline" className="hidden sm:inline-flex" aria-label="Organization selector">
+          <Button
+            variant="outline"
+            className="hidden sm:inline-flex"
+            aria-label="Organization selector"
+          >
             <Building2 /> No organization <ChevronDown />
           </Button>
         }
