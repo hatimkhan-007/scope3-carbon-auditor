@@ -26,7 +26,10 @@ export function EmptyState({ title, description, action, icon }) {
 
 export function ErrorState({ title = "Something went wrong", message, onRetry }) {
   return (
-    <div role="alert" className="flex flex-col items-center justify-center gap-2 px-6 py-10 text-center">
+    <div
+      role="alert"
+      className="flex flex-col items-center justify-center gap-2 px-6 py-10 text-center"
+    >
       <CircleAlert className="size-8 text-danger" />
       <p className="text-sm font-semibold">{title}</p>
       <p className="max-w-md text-sm text-muted-foreground">{message}</p>
