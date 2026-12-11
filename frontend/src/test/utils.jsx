@@ -3,7 +3,9 @@ import { render } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 
 export function createTestQueryClient() {
-  return new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+  return new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
 }
 
 export function renderWithProviders(ui) {
@@ -21,7 +23,10 @@ export function renderRoutes(routes, initialEntries) {
 
 export function mockFetchJson(body, status = 200) {
   const fn = vi.fn().mockResolvedValue(
-    new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }),
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { "Content-Type": "application/json" },
+    }),
   );
   vi.stubGlobal("fetch", fn);
   return fn;
