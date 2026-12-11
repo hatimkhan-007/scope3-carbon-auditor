@@ -80,7 +80,7 @@ Not yet executed (nothing to run yet): automated test suite, Alembic migrations,
 - **24 SQLAlchemy 2.x models** covering the 23 required tables plus the `role_permissions` join table. Includes UUID keys, tenant ownership, foreign keys, unique and check constraints, and the required indexes. See [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md).
 - **Alembic** configured, with initial migration `0001` generated from the models and verified for upgrade, downgrade, re-upgrade and zero drift (`alembic check`).
 - **Audit immutability at the database level**: triggers reject UPDATE, DELETE and TRUNCATE on `audit_events`.
-- **React, TypeScript and Vite frontend** with Tailwind CSS v4 design tokens (deep green primary, charcoal text, light-gray surfaces), shadcn/ui-style primitives (button, card, badge, input, table, dialog, drawer, dropdown menu, skeleton), and reusable components: page header, KPI card, status badge, data table with sorting and pagination, search input, date range filter, chart card, loading, empty and error states, confirmation dialog.
+- **React (JavaScript) and Vite frontend** with Tailwind CSS v4 design tokens (deep green primary, charcoal text, light-gray surfaces), shadcn/ui-style primitives (button, card, badge, input, table, dialog, drawer, dropdown menu, skeleton), and reusable components: page header, KPI card, status badge, data table with sorting and pagination, search input, date range filter, chart card, loading, empty and error states, confirmation dialog.
 - **Application shell**: persistent sidebar with the 13 required modules, top bar, breadcrumbs, mobile navigation drawer, module search.
 - **API client and TanStack Query** wiring, demonstrated by a live system status panel on the Overview page.
 - **Docker Compose** definition for PostgreSQL, backend and frontend, with health checks and a persistent database volume.
@@ -91,7 +91,6 @@ Not yet executed (nothing to run yet): automated test suite, Alembic migrations,
 | --- | --- |
 | Backend (`pytest`, real PostgreSQL 16) | 19 passed |
 | Frontend (`vitest`) | 21 passed |
-| `tsc --noEmit` | No errors |
 | `vite build` (production) | Succeeded |
 | `alembic upgrade head`, `downgrade base`, `upgrade head` | Succeeded |
 | `alembic check` | No drift |
