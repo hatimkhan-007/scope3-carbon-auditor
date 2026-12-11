@@ -2,7 +2,16 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/common/states
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 /** Container that gives every chart the same loading, error and empty handling. */
-export function ChartCard({ title, description, isLoading, error, onRetry, isEmpty, emptyMessage, children }) {
+export function ChartCard({
+  title,
+  description,
+  isLoading,
+  error,
+  onRetry,
+  isEmpty,
+  emptyMessage,
+  children,
+}) {
   let body = children;
   if (isLoading) body = <LoadingState label={`Loading ${title}`} rows={4} />;
   else if (error) body = <ErrorState message={error.message} onRetry={onRetry} />;
