@@ -1,8 +1,6 @@
 const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 
 export class ApiError extends Error {
-  status;
-
   constructor(status, message) {
     super(message);
     this.name = "ApiError";
@@ -23,10 +21,7 @@ async function extractMessage(response) {
   return response.statusText || `Request failed with status ${response.status}`;
 }
 
-export async function request(
-  path,
-  options = {},
-) {
+export async function request(path, options = {}) {
   let response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
