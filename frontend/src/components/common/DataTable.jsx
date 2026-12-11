@@ -1,11 +1,28 @@
 import { ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/states";
 import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 export function DataTable({
-  columns, rows, rowKey, isLoading, error, onRetry, emptyTitle = "No records found", emptyDescription,
-  sort, onSortChange, pagination, onRowClick,
+  columns,
+  rows,
+  rowKey,
+  isLoading,
+  error,
+  onRetry,
+  emptyTitle = "No records found",
+  emptyDescription,
+  sort,
+  onSortChange,
+  pagination,
+  onRowClick,
 }) {
   if (isLoading) return <LoadingState label="Loading table" rows={5} />;
   if (error) return <ErrorState message={error.message} onRetry={onRetry} />;
@@ -19,7 +36,9 @@ export function DataTable({
 
   const lastPage = pagination ? Math.max(1, Math.ceil(pagination.total / pagination.pageSize)) : 1;
   const firstItem = pagination ? (pagination.page - 1) * pagination.pageSize + 1 : 0;
-  const lastItem = pagination ? Math.min(pagination.page * pagination.pageSize, pagination.total) : 0;
+  const lastItem = pagination
+    ? Math.min(pagination.page * pagination.pageSize, pagination.total)
+    : 0;
 
   return (
     <div>
@@ -30,10 +49,20 @@ export function DataTable({
               <TableHead
                 key={column.key}
                 className={column.className}
-                aria-sort={sort?.key === column.key ? (sort.direction === "asc" ? "ascending" : "descending") : undefined}
+                aria-sort={
+                  sort?.key === column.key
+                    ? sort.direction === "asc"
+                      ? "ascending"
+                      : "descending"
+                    : undefined
+                }
               >
                 {column.sortable && onSortChange ? (
-                  <button type="button" className="inline-flex items-center gap-1 uppercase" onClick={() => toggleSort(column.key)}>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 uppercase"
+                    onClick={() => toggleSort(column.key)}
+                  >
                     {column.header}
                     <ArrowUpDown className="size-3" aria-hidden="true" />
                   </button>
@@ -66,13 +95,23 @@ export function DataTable({
             Showing {firstItem}–{lastItem} of {pagination.total}
           </span>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" disabled={pagination.page <= 1} onClick={() => pagination.onPageChange(pagination.page - 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={pagination.page <= 1}
+              onClick={() => pagination.onPageChange(pagination.page - 1)}
+            >
               <ChevronLeft /> Previous
             </Button>
             <span>
               Page {pagination.page} of {lastPage}
             </span>
-            <Button variant="outline" size="sm" disabled={pagination.page >= lastPage} onClick={() => pagination.onPageChange(pagination.page + 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={pagination.page >= lastPage}
+              onClick={() => pagination.onPageChange(pagination.page + 1)}
+            >
               Next <ChevronRight />
             </Button>
           </div>
