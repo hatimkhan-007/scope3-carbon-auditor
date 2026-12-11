@@ -47,7 +47,7 @@ def test_all_tables_created_by_migration(db: Session) -> None:
     rows = db.execute(
         text("SELECT table_name FROM information_schema.tables WHERE table_schema='public'")
     ).scalars().all()
-    assert len(set(rows) - {"alembic_version"}) == 24
+    assert len(set(rows) - {"alembic_version"}) == 25
 
 
 def test_period_end_date_must_follow_start_date(db: Session) -> None:
@@ -155,3 +155,11 @@ def test_migration_downgrade_and_upgrade_round_trip(migrated_database: None) -> 
 
     command.downgrade(alembic_config(), "base")
     command.upgrade(alembic_config(), "head")
+
+
+def test_row_level_security_is_forced_on_tenant_tables(db: Session) -> None:
+    rows = db.execute(text(
+        "SELECT relname FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace "
+        "AND NOT (relrowsecurity AND relforcerowsecurity) AND relname NOT IN ('permissions', 'alembic_version')"
+    )).scalars().all()
+    assert rows == []
