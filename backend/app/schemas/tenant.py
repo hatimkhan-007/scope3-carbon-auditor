@@ -13,6 +13,10 @@ class TenantCreate(BaseModel):
     )
 
 
+class TenantUpdate(BaseModel):
+    name: str = Field(min_length=2, max_length=150)
+
+
 class TenantResponse(BaseModel):
     id: UUID
     name: str
