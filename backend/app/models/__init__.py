@@ -1,5 +1,6 @@
 """Import every model so that Base.metadata is complete for Alembic and tests."""
 from app.models.audit import AuditEvent
+from app.models.auth import RefreshToken
 from app.models.emissions import ActivityRecord, Calculation, CalculationLineage, EmissionFactor
 from app.models.ingestion import DataSource, FieldMapping, IngestionJob
 from app.models.master_data import Material, Supplier, SupplierEvidence
@@ -24,6 +25,7 @@ __all__ = [
     "Material",
     "Notification",
     "Permission",
+    "RefreshToken",
     "ReportingEntity",
     "ReportingPeriod",
     "Restatement",
