@@ -4,7 +4,9 @@ import { NAV_ITEMS } from "@/routes/navigation";
 
 export function Breadcrumbs() {
   const { pathname } = useLocation();
-  const current = NAV_ITEMS.find((item) => pathname === item.path || pathname.startsWith(`${item.path}/`));
+  const current = NAV_ITEMS.find(
+    (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
+  );
   if (!current) return null;
 
   return (
