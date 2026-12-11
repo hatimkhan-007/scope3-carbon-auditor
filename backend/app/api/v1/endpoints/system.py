@@ -18,7 +18,7 @@ def system_status(db: DbSession) -> dict[str, object]:
         database_connected = False
     return {
         "status": "ok" if database_connected else "degraded",
-        "version": "0.1.0",
+        "version": "0.3.0",
         "environment": settings.app_env,
         "database": {"connected": database_connected, "engine": "PostgreSQL"},
     }
