@@ -5,12 +5,13 @@ from sqlalchemy import text
 
 from app.api.v1.router import api_router
 from app.config import settings
+from app.core.errors import register_exception_handlers
 from app.database import engine
 
 app = FastAPI(
     title="OmniScope AI",
     description="Scope 3 Carbon Emissions Management Platform",
-    version="0.1.0",
+    version="0.3.0",
     docs_url="/docs",
 )
 
@@ -22,6 +23,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+register_exception_handlers(app)
 app.include_router(api_router, prefix="/api/v1")
 
 
