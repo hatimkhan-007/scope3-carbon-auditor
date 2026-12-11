@@ -8,7 +8,9 @@ afterEach(() => vi.unstubAllGlobals());
 describe("SystemStatus", () => {
   it("shows backend status returned by the API", async () => {
     const fetchMock = mockFetchJson({
-      status: "ok", version: "0.1.0", environment: "test",
+      status: "ok",
+      version: "0.1.0",
+      environment: "test",
       database: { connected: true, engine: "PostgreSQL" },
     });
     renderWithProviders(<SystemStatus />);
@@ -18,7 +20,12 @@ describe("SystemStatus", () => {
   });
 
   it("shows a degraded database state", async () => {
-    mockFetchJson({ status: "degraded", version: "0.1.0", environment: "test", database: { connected: false, engine: "PostgreSQL" } });
+    mockFetchJson({
+      status: "degraded",
+      version: "0.1.0",
+      environment: "test",
+      database: { connected: false, engine: "PostgreSQL" },
+    });
     renderWithProviders(<SystemStatus />);
     expect(await screen.findByText("Degraded")).toBeInTheDocument();
     expect(screen.getByText("Error")).toBeInTheDocument();
